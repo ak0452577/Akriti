@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Akriti's Full-Crazy Bollywood Birthday Quiz 🎉</title>
+  <style>
+    :root{
+      --bg:#fff4f8;
+      --card:#ffffff;
+      --accent:#d81b60;
+      --muted:#6b6b6b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #fff4f8 0%, #fff 100%);
+      color:#222;
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .wrap{
+      width:100%;
+      max-width:760px;
+      background:var(--card);
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(200,0,80,0.08);
+      padding:22px;
+      overflow:hidden;
+    }
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:8px;
+    }
+    .logo{
+      width:68px;height:68px;border-radius:12px;
+      background:linear-gradient(135deg,#ff80ab,#ff4081);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:22px;
+      box-shadow:0 6px 18px rgba(233,30,99,0.12);
+    }
+    h1{margin:0;font-size:20px;color:var(--accent)}
+    p.lead{margin:6px 0 18px;color:var(--muted)}
+    .quiz{
+      display:block;
+    }
+    .q{
+      background:linear-gradient(90deg, rgba(255,193,213,0.22), rgba(255,241,242,0.22));
+      padding:14px;
+      border-radius:12px;
+      margin-bottom:12px;
+      text-align:left;
+      font-size:15px;
+    }
+    .q label{display:block; padding:8px 10px; border-radius:8px; cursor:pointer; margin-top:6px;}
+    .q input{margin-right:8px}
+    .btn{
+      display:inline-block;padding:12px 20px;border-radius:12px;border:none;background:var(--accent);color:white;font-weight:700;cursor:pointer;font-size:15px;
+      box-shadow:0 8px 20px rgba(216,27,96,0.18);
+    }
+    .btn-muted{background:#ffd6e8;color:#b0003a}
+    #result{
+      display:none;padding:18px;text-align:center;
+    }
+    #result h2{margin:6px 0 8px;color:#b0003a}
+    #result p{color:#333;font-size:16px}
+    .gif-wrap{display:flex;justify-content:center;margin-top:12px}
+    img.resp{max-width:260px;width:60%;border-radius:12px}
+    .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+    .small{font-size:13px;color:var(--muted)}
+    /* Mobile tweaks */
+    @media (max-width:480px){
+      .logo{width:56px;height:56px;font-size:18px}
+      h1{font-size:18px}
+      .q{font-size:15px}
+      .gif-wrap img.resp{width:80%}
+    }
+    /* finishing stamp */
+    .filmy{
+      margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg,#fff0f6,#fff7f9);
+      border:1px solid rgba(233,30,99,0.06);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header>
+      <div class="logo">AK</div>
+      <div>
+        <h1>Akriti's Full-Crazy Bollywood Birthday Quiz 🤩</h1>
+        <p class="lead">Click, answer and phir taiyaar ho jao — filmi style birthday surprise ke liye! 🎬🎂</p>
+      </div>
+    </header>
+
+    <!-- audio: muted autoplay (user can unmute) -->
+    <div class="controls">
+      <audio id="bgm" loop muted preload="auto">
+        <!-- Replace MUSIC_URL with an mp3 link if you want; it's muted by default for autoplay rules -->
+        <source src="https://cdn.jsdelivr.net/gh/anandchilakala/sample-assets@main/bollywood-loop.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+      <button id="unmuteBtn" class="btn btn-muted" onclick="toggleSound()">🔊 UNMUTE Bollywood</button>
+      <span class="small">If sound doesn't start, click UNMUTE (mobile browsers often block autoplay).</span>
+    </div>
+
+    <main>
+      <form id="quizForm" class="quiz" onsubmit="return false;">
+        <div class="q">
+          <strong>1️⃣ Akriti ka birthday plan kya hai?</strong>
+          <label><input type="radio" name="q1" value="cake"> Cake khana nonstop until coma 🍰</label>
+          <label><input type="radio" name="q1" value="dance"> Full-on dance number like item song 💃</label>
+          <label><input type="radio" name="q1" value="both"> Dono — cake + full performance 😎</label>
+        </div>
+
+        <div class="q">
+          <strong>2️⃣ Agar Akriti ek filmi hero hoti, kaunsa role hota?</strong>
+          <label><input type="radio" name="q2" value="romantic"> Romantic lead — dialogues with cake ❤️</label>
+          <label><input type="radio" name="q2" value="comic"> Pure comic relief — sabko laugh karwa de 😂</label>
+          <label><input type="radio" name="q2" value="masala"> Masala hero — thoda drama, thoda dhamaka 🔥</label>
+        </div>
+
+        <div class="q">
+          <strong>3️⃣ Akriti ka secret superpower kaunsa hai?</strong>
+          <label><input type="radio" name="q3" value="selfies"> Selfie-taking in 0.5 seconds 📸</label>
+          <label><input type="radio" name="q3" value="sleep"> Ek minute mein sleep mode 😴</label>
+          <label><input type="radio" name="q3" value="masti"> Har jagah masti failana 🎉</label>
+        </div>
+
+        <div class="q">
+          <strong>4️⃣ Birthday gift agar filmy ho — kya chahiye?</strong>
+          <label><input type="radio" name="q4" value="pizza"> Unlimited pizza + popcorn combo 🍕🍿</label>
+          <label><input type="radio" name="q4" value="vacay"> Short filmi vacation with songs 🎶✈️</label>
+          <label><input type="radio" name="q4" value="unicorn"> Ek cute unicorn jo cake laa de 🦄</label>
+        </div>
+
+        <div class="q">
+          <strong>5️⃣ Mood check: Birthday ke din Akriti ka mood?</strong>
+          <label><input type="radio" name="q5" value="filmy"> Filmy + dramatic — entrance scene ready 🎭</label>
+          <label><input type="radio" name="q5" value="chill"> Chill vibes + cosy corner ☕</label>
+          <label><input type="radio" name="q5" value="wild"> Wild party mode — bas bolo aur ho jaaye 🕺</label>
+        </div>
+
+        <div style="text-align:center;margin-top:8px;">
+          <button class="btn" onclick="finishQuiz()">DONE — Dekhte hain surprise!</button>
+        </div>
+      </form>
+
+      <section id="result" aria-live="polite">
+        <h2>🎬 Scene Cut — Surprise Time! 🎉</h2>
+        <p id="wishText">[wish goes here]</p>
+
+        <div class="gif-wrap">
+          <img class="resp" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Bollywood celebration gif">
+        </div>
+
+        <div class="filmy" id="filmyLine" style="display:block;margin-top:14px;">
+          <strong>Filmy Message:</strong>
+          <p id="filmyText" style="margin:8px 0 0;">[filmy line]</p>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button class="btn btn-muted" onclick="resetQuiz()">RESTART</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+  <script>
+    // Toggle sound (autoplay is muted by default to avoid browser blocking)
+    const bgm = document.getElementById('bgm');
+    const unmuteBtn = document.getElementById('unmuteBtn');
+    function toggleSound(){
+      if(bgm.muted){
+        bgm.muted = false;
+        // Try to play (some browsers require user gesture; clicking button counts)
+        bgm.play().catch(()=>{});
+        unmuteBtn.textContent = '🔈 MUTE Bollywood';
+        unmuteBtn.classList.remove('btn-muted');
+      } else {
+        bgm.muted = true;
+        unmuteBtn.textContent = '🔊 UNMUTE Bollywood';
+        unmuteBtn.classList.add('btn-muted');
+      }
+    }
+
+    // Main finish function
+    function finishQuiz(){
+      // Hide form
+      document.getElementById('quizForm').style.display = 'none';
+      // Build a filmy message (randomized small bits for fun)
+      const lines = [
+        "Happy Birthday Akriti! Aaj ka hero tum ho — cake tumhara co-star hai. 🎂✨",
+        "Akriti! Aaj tumhari filmi entry ho chuki hai — confetti, camera, action! 🎥🎉",
+        "Janamdin mubarak Akriti — trophy for best drama queen goes to you! 👑🍰",
+        "Akriti, aaj tumhara background music high hai, mood full-on Bollywood! 💃🔥",
+        "Happy Birthday! Jo bhi ho, aaj camera tum par hai — smile aur pose kar! 📸🌟"
+      ];
+      const filmyExtras = [
+        "Go eat cake before someone shouts 'cut'! 😜",
+        "Picture abhi baaki hai mere dost — aur cake bhi! 🎬🍰",
+        "Dialogue time: 'Aaj ka din tumhara, cake mera.' 😉",
+        "Card-holder: 'All rights reserved to Akriti's craziness.' 🤩"
+      ];
+      // pick random
+      const pick = lines[Math.floor(Math.random()*lines.length)];
+      const extra = filmyExtras[Math.floor(Math.random()*filmyExtras.length)];
+
+      // Compose
+      const wish = pick + " " + extra;
+      document.getElementById('wishText').textContent = wish;
+      document.getElementById('filmyText').textContent = "Aur haan Akriti — aaj ka rule: extra selfies, extra cake, zero regrets. #FilmyLife";
+
+      // Show result area
+      document.getElementById('result').style.display = 'block';
+
+      // confetti blast
+      runConfetti();
+
+      // attempt to unmute and play faint bgm automatically if possible
+      try{
+        if(bgm.muted){
+          // keep muted; user can unmute
+        } else {
+          bgm.play().catch(()=>{});
+        }
+      }catch(e){}
+    }
+
+    function runConfetti(){
+      // small multi-burst confetti
+      confetti({particleCount: 40, spread: 70, origin: { y: 0.3 }});
+      setTimeout(()=> confetti({particleCount: 30, spread: 90, origin: { x: 0.2, y: 0.35 }}), 250);
+      setTimeout(()=> confetti({particleCount: 30, spread: 90, origin: { x: 0.8, y: 0.35 }}), 500);
+    }
+
+    function resetQuiz(){
+      document.getElementById('quizForm').style.display = 'block';
+      document.getElementById('result').style.display = 'none';
+      // unselect radios
+      document.querySelectorAll('input[type=radio]').forEach(r => r.checked=false);
+      // stop confetti (no persistent confetti)
+      // keep music playing state as-is
+    }
+
+    // small accessibility: allow keyboard Enter to submit when focus on button
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && document.activeElement.tagName !== 'INPUT'){
+        e.preventDefault();
+        // call finish
+        const visible = document.getElementById('quizForm').style.display !== 'none';
+        if(visible) finishQuiz();
+      }
+    });
+
+    // Note: If you want to replace the music, change the <source src="..."> above to a direct mp3 link.
+    // Example: <source src="https://your-hosted-file.com/bollywood-loop.mp3" type="audio/mpeg">
+  </script>
+</body>
+</html>
